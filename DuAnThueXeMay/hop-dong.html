@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xác nhận đặt xe</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="top-menu">
+      <div class="user-info">Xin chào, Admin</div>
+      <button class="btn-logout">Đăng xuất</button>
+    </div>
+
+    <div class="container">
+      <h1 class="title">Chi tiết thông tin thuê xe</h1>
+
+      <div class="contract-layout">
+        <div class="contract-form">
+          <h3 style="color: #3b82f6">Thông tin xe đã chọn</h3>
+          <div class="car-info-display">
+            <p>
+              <strong>Tên xe:</strong>
+              <span id="car-name">Wave 2024</span>
+            </p>
+            <p><strong>Loại xe:</strong> <span id="car-type">Xe số</span></p>
+            <p>
+              <strong>Đơn giá:</strong>
+              <span id="car-unit-price" data-price="1500000">1.500.000đ</span> /
+              ngày
+            </p>
+            <p><strong>Khách hàng:</strong> <span id="nameCustomer">Nguyễn Văn A/span></p>
+            <p><strong>Điện thoại:</strong> <span id="phoneNumber">0123456789/span></p>
+          </div>
+
+          <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee" />
+
+          <div class="form-group">
+            <label>Ngày bắt đầu</label>
+            <input
+              type="date"
+              id="start-date"
+              class="input-field"
+              onchange="calculateContract()"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Ngày kết thúc</label>
+            <input
+              type="date"
+              id="end-date"
+              class="input-field"
+              onchange="calculateContract()"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Ghi chú thêm</label>
+            <textarea
+              class="input-field"
+              rows="3"
+              placeholder="Yêu cầu đặc biệt (nếu có)..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="contract-preview">
+          <h3>Bản xem trước hợp đồng</h3>
+          <hr />
+          <div class="preview-item">
+            <span>Số ngày thuê:</span> <b id="p-days">0 ngày</b>
+          </div>
+          <div class="preview-item">
+            <span>Tiền cọc (20%):</span> <b id="p-deposit">0đ</b>
+          </div>
+          <div class="preview-item">
+            <span>Phí bảo hiểm mặc định:</span> <b>200.000đ</b>
+          </div>
+
+          <div class="total-row">
+            <span>Tổng thanh toán tạm tính:</span>
+            <span id="p-total">0đ</span>
+          </div>
+
+          <div class="action-buttons" style="margin-top: 30px">
+            <button
+              class="btn-add"
+              style="width: 100%; padding: 15px"
+              onclick="confirmBooking()"
+            >
+              XÁC NHẬN ĐẶT
+            </button>
+            <button
+              class="btn-delete"
+              style="width: 100%; margin-top: 10px; background: #64748b"
+              onclick="history.back()"
+            >
+              Hủy bỏ
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function calculateContract() {
+        const pricePerDay = parseInt(
+          document.getElementById("car-unit-price").getAttribute("data-price"),
+        );
+        const start = new Date(document.getElementById("start-date").value);
+        const end = new Date(document.getElementById("end-date").value);
+        const insurance = 200000;
+
+        if (start && end && end > start) {
+          const diffTime = Math.abs(end - start);
+          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+          const subTotal = diffDays * pricePerDay;
+          const deposit = subTotal * 0.2;
+          const total = subTotal + insurance;
+
+          document.getElementById("p-days").innerText = diffDays + " ngày";
+          document.getElementById("p-deposit").innerText =
+            deposit.toLocaleString() + "đ";
+          document.getElementById("p-total").innerText =
+            total.toLocaleString() + "đ";
+        }
+      }
+
+      function confirmBooking() {
+        alert("Hợp đồng đã được tạo và lưu vào hệ thống báo cáo!");
+        location.href = "hoa-don.html";
+      }
+    </script>
+  </body>
+</html>

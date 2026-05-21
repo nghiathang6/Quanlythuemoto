@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Báo cáo thống kê</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="top-menu">
+      <div class="user-info">Xin chào, Admin</div>
+      <button class="btn-logout">Đăng xuất</button>
+    </div>
+
+    <div class="navbar">
+      <button class="nav-btn" onclick="location.href = 'index.html'">
+        Trang chủ
+      </button>
+      <button class="nav-btn" onclick="location.href = 'nhan-vien.html'">
+        Quản lý nhân viên
+      </button>
+      <button class="nav-btn" onclick="location.href = 'quan-ly-xe.html'">
+        Quản lý xe
+      </button>
+      <button class="nav-btn active">Báo cáo</button>
+      <button class="nav-btn" onclick="location.href = 'hoa-don.html'">
+        Đơn đặt
+      </button>
+    </div>
+
+    <div class="container">
+      <h1 class="title">Báo cáo & Thống kê</h1>
+
+      <div class="report-cards">
+        <div class="card">
+          <h3>Tổng doanh thu</h3>
+          <p class="value">150.000.000đ</p>
+        </div>
+        <div class="card">
+          <h3>Lượt thuê xe</h3>
+          <p class="value">320</p>
+        </div>
+        <div class="card">
+          <h3>Khách hàng mới</h3>
+          <p class="value">+45</p>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <h3>Tăng trưởng doanh thu (6 tháng qua)</h3>
+        <div class="bar-chart">
+          <div class="bar" style="height: 40%" data-label="T1"></div>
+          <div class="bar" style="height: 60%" data-label="T2"></div>
+          <div class="bar" style="height: 50%" data-label="T3"></div>
+          <div class="bar" style="height: 80%" data-label="T4"></div>
+          <div class="bar" style="height: 75%" data-label="T5"></div>
+          <div class="bar" style="height: 95%" data-label="T6"></div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 30px">Chi tiết hoạt động gần đây</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Tháng</th>
+            <th>Số lượng xe hoạt động</th>
+            <th>Số hợp đồng</th>
+            <th>Doanh thu</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tháng 06/2026</td>
+            <td>25</td>
+            <td>58</td>
+            <td>45.000.000đ</td>
+            <td><span class="status ready">Hoàn thành</span></td>
+          </tr>
+          <tr>
+            <td>Tháng 05/2026</td>
+            <td>22</td>
+            <td>42</td>
+            <td>32.000.000đ</td>
+            <td><span class="status ready">Hoàn thành</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

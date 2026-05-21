@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý xe</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="top-menu">
+      <div class="user-info">Xin chào, Admin</div>
+      <button class="btn-logout">Đăng xuất</button>
+    </div>
+
+    <div class="navbar">
+      <button class="nav-btn" onclick="location.href = 'index.html'">
+        Trang chủ
+      </button>
+      <button class="nav-btn" onclick="location.href = 'nhan-vien.html'">
+        Quản lý nhân viên
+      </button>
+      <button class="nav-btn" onclick="location.href = 'quan-ly-xe.html'">
+        Quản lý xe
+      </button>
+      <button class="nav-btn" onclick="location.href = 'bao-cao.html'">
+        Báo cáo
+      </button>
+      <button class="nav-btn active">Đơn đặt</button>
+    </div>
+
+    <div class="container">
+      <h1 class="title">Đơn chờ xử lý</h1>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Mã</th>
+            <th>Biển số</th>
+            <th>Loại xe</th>
+            <th>Hãng sản xuất</th>
+            <th>Ngày bắt đầu</th>
+            <th>Ngày kết thúc</th>
+            <th>Giá tạm tính</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>MHD001</td>
+            <td>29A-123.45</td>
+            <td>4 chỗ (Sedan)</td>
+            <td>Toyota</td>
+            <td>20/06/2026</td>
+            <td>27/06/2026</td>
+            <td>2.000.000.đ</td>
+            <td>
+              <button
+                class="btn-edit"
+                onclick="location.href = 'hop-dong.html'"
+              >
+                Xác nhận
+              </button>
+              <button class="btn-delete">Hủy</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

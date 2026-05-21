@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý xe</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="top-menu">
+      <div class="user-info">Xin chào, Admin</div>
+      <button class="btn-logout">Đăng xuất</button>
+    </div>
+
+    <div class="navbar">
+      <button class="nav-btn" onclick="location.href = 'index.html'">
+        Trang chủ
+      </button>
+      <button class="nav-btn" onclick="location.href = 'nhan-vien.html'">
+        Quản lý nhân viên
+      </button>
+      <button class="nav-btn active">Quản lý xe</button>
+      <button class="nav-btn" onclick="location.href = 'bao-cao.html'">
+        Báo cáo
+      </button>
+      <button class="nav-btn" onclick="location.href = 'hoa-don.html'">
+        Đơn đặt
+      </button>
+    </div>
+
+    <div class="container">
+      <h1 class="title">Quản lý xe</h1>
+
+      <div class="actions">
+        <button class="btn-add">Thêm xe mới</button>
+        <input
+          type="text"
+          placeholder="Tìm biển số, loại xe..."
+          class="input-search"
+        />
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Mã xe</th>
+            <th>Biển số</th>
+            <th>Loại xe</th>
+            <th>Hãng sản xuất</th>
+            <th>Năm sản xuất</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>XE001</td>
+            <td>29c-123.45</td>
+            <td>Xe ga</td>
+            <td>Honda</td>
+            <td>2022</td>
+            <td><span class="status ready">Sẵn sàng</span></td>
+            <td>
+              <button class="btn-edit">Sửa</button>
+              <button class="btn-delete">Xóa</button>
+            </td>
+          </tr>
+          <tr>
+            <td>XE002</td>
+            <td>30M-678.90</td>
+            <td>Xe số</td>
+            <td>Sirius</td>
+            <td>2023</td>
+            <td><span class="status busy">Đang Thuê</span></td>
+            <td>
+              <button class="btn-edit">Sửa</button>
+              <button class="btn-delete">Xóa</button>
+            </td>
+          </tr>
+          <tr>
+            <td>XE003</td>
+            <td>29M-028.90</td>
+            <td>Xe số</td>
+            <td>Honda</td>
+            <td>2023</td>
+            <td><span class="status busy">Đang bảo trì</span></td>
+            <td>
+              <button class="btn-edit">Sửa</button>
+              <button class="btn-delete">Xóa</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
